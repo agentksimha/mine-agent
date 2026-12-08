@@ -6,7 +6,8 @@ import {
   Menu,
   X,
   LogOut,
-  Newspaper
+  Newspaper,
+  LayoutDashboard
 } from 'lucide-react';
 import ClickSpark from '../designs/click';
 import { AnimatePresence, motion } from 'motion/react';
@@ -24,6 +25,12 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ activeTab, setActiveTab })
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'chatbot', label: 'AI Chatbot', icon: MessageSquare },
+    {
+      id: 'dashboard',
+      label: 'Dashboard',
+      icon: LayoutDashboard,
+      href: 'https://mine-one-ai-safety-i-rmrl.bolt.host/',
+    },
     { id: 'alerts', label: 'Updates', icon: Newspaper },
     { id: 'reports', label: 'Audit Reports', icon: FileText },
   ];
@@ -47,20 +54,32 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ activeTab, setActiveTab })
         <ClickSpark>
           <nav className="hidden md:flex gap-6 items-center justify-center">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`font-headline text-sm font-medium tracking-wide transition-colors relative pb-1 ${
-                  activeTab === item.id 
-                    ? 'text-orange-400' 
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {item.label}
-                {activeTab === item.id && (
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary-container" />
-                )}
-              </button>
+              item.href ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative pb-1 font-headline text-sm font-medium tracking-wide text-slate-400 transition-colors hover:text-slate-200"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`font-headline text-sm font-medium tracking-wide transition-colors relative pb-1 ${
+                    activeTab === item.id
+                      ? 'text-orange-400'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {item.label}
+                  {activeTab === item.id && (
+                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary-container" />
+                  )}
+                </button>
+              )
             ))}
           </nav>
         </ClickSpark>
@@ -96,7 +115,19 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ activeTab, setActiveTab })
           >
             {navItems.map((item) => {
               const Icon = item.icon;
-              return (
+              return item.href ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex w-full items-center gap-3 px-5 py-3.5 text-sm font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  <Icon className="h-4 w-4" />
+                  {item.label}
+                </a>
+              ) : (
                 <button
                   key={item.id}
                   onClick={() => handleNav(item.id)}
